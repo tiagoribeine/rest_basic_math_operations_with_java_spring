@@ -4,6 +4,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import tiagoribeine.com.github.model.GreetingModel;
 
 @RestController
 @RequestMapping("/greeting")
@@ -11,12 +12,18 @@ import org.springframework.web.bind.annotation.RestController;
 public class GreetingController {
 
     @GetMapping
-    public String sayHelloDefault(){
-        return "Hello, world!";
+    public GreetingModel sayHelloDefault(){
+        GreetingModel greeting = new GreetingModel();
+        greeting.setMessage("Hello, world!");
+        return greeting;
     }
 
     @GetMapping("/{name}")
-    public String sayHello(@PathVariable("name") String name){
-            return "Hello, " + name + "!";
+    public GreetingModel sayHello(@PathVariable("name") String name){
+        GreetingModel greeting = new GreetingModel();
+        greeting.setMessage( "Hello, " + name + "!");
+        return greeting;
     }
+
+
 }
